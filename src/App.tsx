@@ -3,7 +3,7 @@ function App() {
     <>
       <h1>Geladinho Dany</h1>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
