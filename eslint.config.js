@@ -33,7 +33,7 @@ export default [
       'max-len': [
         'error',
         {
-          code: 100,
+          code: 120,
           tabWidth: 2,
           ignoreComments: true,
           ignoreUrls: true,

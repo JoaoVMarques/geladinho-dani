@@ -11,8 +11,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Geladinho Dany',
-        short_name: 'geladinho',
+        name: 'Sacolé Dany',
+        short_name: 'Sacolé',
         description: 'Controle de vendas de geladinhos',
         theme_color: '#ffffff',
         background_color: '#ffffff',

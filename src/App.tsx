@@ -1,8 +1,8 @@
 function App() {
   return (
-    <>
-      <h1>Geladinho Dany</h1>
-    </>
+    <h1 className="text-3xl font-bold mt-10">
+      Sacolé Dany
+    </h1>
   );
 }
 
