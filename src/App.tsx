@@ -12,7 +12,7 @@ function App() {
       </h1>
 
       {icePops.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-border p-8 text-center">
+        <section className="rounded-2xl border border-dashed border-border p-6 text-center">
           <p className="text-text-h font-medium text-lg">
             Nenhum sacolé cadastrado ainda
           </p>
@@ -27,19 +27,7 @@ function App() {
           </button>
         </section>
       ) : (
-        <ul className="space-y-3 text-left">
-          {icePops.map((item) => (
-            <li
-              key={item.id}
-              className="rounded-xl border border-border p-4"
-            >
-              <p className="font-medium text-text-h">{item.flavor}</p>
-              <p className="text-sm text-text">
-                {item.type === 'creamy' ? 'Cremoso' : 'Suco'} • R$ {item.price.toFixed(2)}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <h1>Placeholder</h1>
       )}
     </main>
   );
