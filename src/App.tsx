@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { AddIcePopModal } from './components/AddIcePopModal';
+import { IcePopItem } from './components/IcePopItem';
 import type { IcePop } from './types/icePop';
 import { getIcePops, saveIcePops } from './utils/storage';
 
 function App() {
   const [icePops, setIcePops] = useState<IcePop[]>(() => getIcePops());
+  const [isEditing, setIsEditing] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   function handleAddIcePop(newIcePop: IcePop) {
@@ -14,22 +16,38 @@ function App() {
   }
 
   return (
-    <main className="w-full max-w-md mx-auto p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold">
-          Sacolé Dany
+    <main className="w-full max-w-md mx-auto px-6 pb-6">
+      <header className="sticky top-0 z-10 flex items-center
+       justify-between border-b border-border bg-white/90 px-4 pt-6 pb-4 backdrop-blur-sm">
+        <h1 className="text-2xl font-bold tracking-tight text-heading">
+    Sacolé Dany
         </h1>
 
         {icePops.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="rounded-lg bg-accent-bg px-3 py-1.5 text-sm font-medium text-accent border border-accent/50"
-          >
-            + Novo
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsEditing((prev) => !prev)}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+                isEditing
+                  ? 'border-accent/50 bg-accent-bg text-accent'
+                  : 'border-border bg-white text-text hover:bg-neutral-50'
+              }`}
+            >
+              {isEditing ? 'Concluir' : 'Editar'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="rounded-lg border border-accent/50 bg-accent-bg
+              px-3 py-1.5 text-sm font-medium text-accent transition-colors"
+            >
+        + Novo
+            </button>
+          </div>
         )}
-      </div>
+      </header>
 
       {icePops.length === 0 ? (
         <section className="rounded-2xl border border-dashed border-border p-8 text-center">
@@ -44,25 +62,17 @@ function App() {
             onClick={() => setIsModalOpen(true)}
             className="mt-5 rounded-lg bg-accent-bg px-4 py-2.5 font-medium text-accent border border-accent/50"
           >
-            + Adicionar sacolé
+            + Adicionar Sacolé
           </button>
         </section>
       ) : (
         <ul className="space-y-3 text-left">
           {icePops.map((item) => (
-            <li
+            <IcePopItem
               key={item.id}
-              className="rounded-xl border border-border p-4 flex items-center justify-between"
-            >
-              <div>
-                <p className="flex items-center gap-2">
-                  <span className="font-medium text-text-h">{item.flavor}</span>
-                  <span className="text-sm text-text">
-                  • {item.type === 'creamy' ? 'Cremoso' : 'Suco'}
-                  </span>
-                </p>
-              </div>
-            </li>
+              item={item}
+              isEditing={isEditing}
+            />
           ))}
         </ul>
       )}
