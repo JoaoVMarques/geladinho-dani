@@ -12,6 +12,7 @@ PWA mobile-first e responsivo para controle de vendas de sacolé, feito em React
 - Modais no celular devem abrir na parte superior (`items-start pt-10`) para o teclado virtual não tampar os campos.
 
 ## Regras de código
+- Prefira CSS/Tailwind puro para animações, transições e estados visuais (ex.: `active:`, `hover:`, `focus:`, `transition-*`). Não crie `useState`, `useRef`, `useEffect` ou `setTimeout` para efeitos visuais quando o Tailwind resolver sozinho.
 - Sempre que for usar qualquer icone como "x" ou "-" sempre use o icone da dependencia `lucide-react`
 - TypeScript estrito (sem `any`), seguindo sempre as regras do `eslint.config.js` (aspas simples e ponto e vírgula obrigatório).
 - Sem dados fictícios: sempre tratar o estado vazio (*empty state*).

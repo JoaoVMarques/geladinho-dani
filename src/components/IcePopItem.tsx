@@ -13,7 +13,7 @@ export function IcePopItem({ item, isEditing, onClick }: IcePopItemProps) {
       <button
         type="button"
         onClick={() => onClick?.(item)}
-        className={`w-full rounded-xl border p-4 flex items-center justify-between text-left transition-colors ${
+        className={`w-full rounded-xl border p-4 flex items-center justify-between text-left transition-all duration-150 active:scale-[0.98] active:border-accent active:bg-accent-bg/30 ${
           isEditing
             ? 'border-accent/50 bg-accent-bg/40'
             : 'border-border bg-bg hover:border-accent/30'
