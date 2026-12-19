@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { X } from 'lucide-react';
 import type { IcePop, IcePopType } from '../types/icePop';
 
 interface AddIcePopModalProps {
@@ -45,9 +46,10 @@ export function AddIcePopModal({ isOpen, onClose, onAdd }: AddIcePopModalProps) 
           <button
             type="button"
             onClick={onClose}
-            className="text-text hover:text-text-h px-2 py-1"
+            aria-label="Fechar modal"
+            className="rounded-lg p-1.5 text-text transition-colors hover:bg-neutral-100 hover:text-text-h"
           >
-            ✕
+            <X className="h-5 w-5" />
           </button>
         </div>
 

@@ -3,6 +3,7 @@ import { AddIcePopModal } from './components/AddIcePopModal';
 import { IcePopItem } from './components/IcePopItem';
 import type { IcePop } from './types/icePop';
 import { getIcePops, saveIcePops } from './utils/storage';
+import { Plus } from 'lucide-react';
 
 function App() {
   const [icePops, setIcePops] = useState<IcePop[]>(() => getIcePops());
@@ -40,10 +41,11 @@ function App() {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="rounded-lg border border-accent/50 bg-accent-bg
+              className="flex items-center gap-1 rounded-lg border border-accent/50 bg-accent-bg
               px-3 py-1.5 text-sm font-medium text-accent transition-colors"
             >
-        + Novo
+              <Plus className="h-4 w-4" />
+              Novo
             </button>
           </div>
         )}
