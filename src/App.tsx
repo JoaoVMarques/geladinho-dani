@@ -114,14 +114,19 @@ function App() {
         </section>
       ) : (
         <ul className="space-y-3 text-left">
-          {icePops.map((item) => (
-            <IcePopItem
-              key={item.id}
-              item={item}
-              isEditing={isEditing}
-              onClick={isEditing ? setEditingItem : handleSelectIcePop}
-            />
-          ))}
+          {icePops.map((item) => {
+            const quantity = saleItems.find((saleItem) => saleItem.icepop === item.id)?.quantity ?? 0;
+
+            return (
+              <IcePopItem
+                key={item.id}
+                item={item}
+                isEditing={isEditing}
+                quantity={quantity}
+                onClick={isEditing ? setEditingItem : handleSelectIcePop}
+              />
+            );
+          })}
         </ul>
       )}
 
