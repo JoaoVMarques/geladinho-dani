@@ -1,15 +1,46 @@
 import { useState } from 'react';
 import { IcePopItem } from './components/IcePopItem';
 import { IcePopModal } from './components/IcePopModal';
-import type { IcePop } from './types/icePop';
+import type { IcePop, SaleItem } from './types/icePop';
 import { getIcePops, saveIcePops } from './utils/storage';
 import { Plus } from 'lucide-react';
 
+// TODO: alterar valor fixo depois
+const ICE_POP_PRICES: Record<IcePop['type'], number> = {
+  juice: 1.5,
+  creamy: 2,
+};
+
 function App() {
   const [icePops, setIcePops] = useState<IcePop[]>(() => getIcePops());
+  const [saleItems, setSaleItems] = useState<SaleItem[]>([]);
   const [isEditing, setIsEditing] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<IcePop | null>(null);
+
+  const total = saleItems.reduce((sum, saleItem) => {
+    const icePop = icePops.find((item) => item.id === saleItem.icepop);
+    if (!icePop) {
+      return sum;
+    }
+
+    return sum + ICE_POP_PRICES[icePop.type] * saleItem.quantity;
+  }, 0);
+
+  function handleSelectIcePop(selectedItem: IcePop) {
+    setSaleItems((prevItems) => {
+      const existingItem = prevItems.find((item) => item.icepop === selectedItem.id);
+      if (existingItem) {
+        return prevItems.map((item) =>
+          item.icepop === selectedItem.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+
+      return [...prevItems, { icepop: selectedItem.id, quantity: 1 }];
+    });
+  }
 
   function handleAddIcePop(newIcePop: IcePop) {
     const updatedList = [...icePops, newIcePop];
@@ -29,9 +60,14 @@ function App() {
     <main className="w-full max-w-md mx-auto px-6 pb-6">
       <header className="sticky top-0 z-10 flex items-center
        justify-between border-b border-border bg-white/90 px-4 pt-6 pb-4 mb-2 backdrop-blur-sm">
-        <h1 className="text-2xl font-bold tracking-tight text-heading">
-    Sacolé Dany
-        </h1>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-heading">
+            Sacolé Dany
+          </h1>
+          <p className="text-sm font-medium text-text">
+            total: R$ {total.toFixed(2).replace('.', ',')}
+          </p>
+        </div>
 
         {icePops.length > 0 && (
           <div className="flex items-center gap-2">
@@ -83,7 +119,7 @@ function App() {
               key={item.id}
               item={item}
               isEditing={isEditing}
-              onClick={isEditing ? setEditingItem : undefined}
+              onClick={isEditing ? setEditingItem : handleSelectIcePop}
             />
           ))}
         </ul>
