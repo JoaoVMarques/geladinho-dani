@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AddIcePopModal } from './components/AddIcePopModal';
 import { IcePopItem } from './components/IcePopItem';
+import { IcePopModal } from './components/IcePopModal';
 import type { IcePop } from './types/icePop';
 import { getIcePops, saveIcePops } from './utils/storage';
 import { Plus } from 'lucide-react';
@@ -9,9 +9,18 @@ function App() {
   const [icePops, setIcePops] = useState<IcePop[]>(() => getIcePops());
   const [isEditing, setIsEditing] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<IcePop | null>(null);
 
   function handleAddIcePop(newIcePop: IcePop) {
     const updatedList = [...icePops, newIcePop];
+    setIcePops(updatedList);
+    saveIcePops(updatedList);
+  }
+
+  function handleUpdateIcePop(updatedIcePop: IcePop) {
+    const updatedList = icePops.map((item) =>
+      item.id === updatedIcePop.id ? updatedIcePop : item,
+    );
     setIcePops(updatedList);
     saveIcePops(updatedList);
   }
@@ -74,16 +83,27 @@ function App() {
               key={item.id}
               item={item}
               isEditing={isEditing}
+              onClick={isEditing ? setEditingItem : undefined}
             />
           ))}
         </ul>
       )}
 
-      <AddIcePopModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onAdd={handleAddIcePop}
-      />
+      {isModalOpen && (
+        <IcePopModal
+          onClose={() => setIsModalOpen(false)}
+          onSave={handleAddIcePop}
+        />
+      )}
+
+      {editingItem && (
+        <IcePopModal
+          key={editingItem.id}
+          item={editingItem}
+          onClose={() => setEditingItem(null)}
+          onSave={handleUpdateIcePop}
+        />
+      )}
     </main>
   );
 }

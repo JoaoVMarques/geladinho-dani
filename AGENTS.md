@@ -12,6 +12,7 @@ PWA mobile-first e responsivo para controle de vendas de sacolé, feito em React
 - Modais no celular devem abrir na parte superior (`items-start pt-10`) para o teclado virtual não tampar os campos.
 
 ## Regras de código
+- Sempre que for usar qualquer icone como "x" ou "-" sempre use o icone da dependencia `lucide-react`
 - TypeScript estrito (sem `any`), seguindo sempre as regras do `eslint.config.js` (aspas simples e ponto e vírgula obrigatório).
 - Sem dados fictícios: sempre tratar o estado vazio (*empty state*).
 - Não usar `crypto.randomUUID()` (quebra em testes HTTP no celular via rede local); gerar IDs com `Date.now()` + `Math.random()`.

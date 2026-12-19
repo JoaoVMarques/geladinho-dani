@@ -1,34 +1,34 @@
-import { useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
 import type { IcePop, IcePopType } from '../types/icePop';
 
-interface AddIcePopModalProps {
-  isOpen: boolean;
+interface IcePopModalProps {
+  item?: IcePop;
   onClose: () => void;
-  onAdd: (newIcePop: IcePop) => void;
+  onSave: (icePop: IcePop) => void;
 }
 
-export function AddIcePopModal({ isOpen, onClose, onAdd }: AddIcePopModalProps) {
-  const [flavor, setFlavor] = useState('');
-  const [type, setType] = useState<IcePopType>('juice');
-
-  if (!isOpen) {
-    return null;
-  }
+export function IcePopModal({ item, onClose, onSave }: IcePopModalProps) {
+  const isEditing = Boolean(item);
+  const [flavor, setFlavor] = useState(item?.flavor ?? '');
+  const [type, setType] = useState<IcePopType>(item?.type ?? 'juice');
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
 
-    const newIcePop: IcePop = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-      flavor: flavor.trim(),
-      type,
-    };
+    const savedIcePop: IcePop = item
+      ? {
+        ...item,
+        flavor: flavor.trim(),
+        type,
+      }
+      : {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+        flavor: flavor.trim(),
+        type,
+      };
 
-    onAdd(newIcePop);
-
-    setFlavor('');
-    setType('juice');
+    onSave(savedIcePop);
     onClose();
   }
 
@@ -41,13 +41,13 @@ export function AddIcePopModal({ isOpen, onClose, onAdd }: AddIcePopModalProps) 
       >
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-text-h">
-            Novo sacolé
+            {isEditing ? 'Editar sacolé' : 'Novo sacolé'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar modal"
-            className="rounded-lg p-1.5 text-text transition-colors hover:bg-neutral-100 hover:text-text-h"
+            aria-label="Fechar"
+            className="text-text hover:text-text-h p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -55,11 +55,11 @@ export function AddIcePopModal({ isOpen, onClose, onAdd }: AddIcePopModalProps) 
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="flavor" className="block text-sm font-medium text-text-h mb-1">
+            <label htmlFor="ice-pop-flavor" className="block text-sm font-medium text-text-h mb-1">
               Sabor
             </label>
             <input
-              id="flavor"
+              id="ice-pop-flavor"
               type="text"
               required
               placeholder="Ex: chocolate"
@@ -103,7 +103,7 @@ export function AddIcePopModal({ isOpen, onClose, onAdd }: AddIcePopModalProps) 
             type="submit"
             className="w-full rounded-lg bg-accent-bg py-2.5 font-medium text-accent border border-accent/50 mt-2"
           >
-            Salvar sacolé
+            {isEditing ? 'Salvar alterações' : 'Salvar sacolé'}
           </button>
         </form>
       </div>
