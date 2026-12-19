@@ -28,7 +28,7 @@ function App() {
   return (
     <main className="w-full max-w-md mx-auto px-6 pb-6">
       <header className="sticky top-0 z-10 flex items-center
-       justify-between border-b border-border bg-white/90 px-4 pt-6 pb-4 backdrop-blur-sm">
+       justify-between border-b border-border bg-white/90 px-4 pt-6 pb-4 mb-2 backdrop-blur-sm">
         <h1 className="text-2xl font-bold tracking-tight text-heading">
     Sacolé Dany
         </h1>
